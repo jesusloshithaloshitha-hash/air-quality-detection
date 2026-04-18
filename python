@@ -1,0 +1,36 @@
+# Air Quality Detection Using Machine Learning
+
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+
+# Step 1: Create sample dataset
+data = {
+    'PM2.5': [50, 80, 30, 90, 60],
+    'PM10': [100, 150, 70, 180, 120],
+    'NO2': [40, 60, 20, 70, 50],
+    'Temperature': [30, 35, 28, 36, 32],
+    'AQI': [120, 180, 90, 200, 150]
+}
+
+df = pd.DataFrame(data)
+
+# Step 2: Define input and output
+X = df[['PM2.5', 'PM10', 'NO2', 'Temperature']]
+y = df['AQI']
+
+# Step 3: Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=0
+)
+
+# Step 4: Train model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Step 5: Predict new air quality
+new_data = [[70, 130, 55, 33]]
+prediction = model.predict(new_data)
+
+# Step 6: Display result
+print("Predicted Air Quality Index (AQI):", prediction[0])
